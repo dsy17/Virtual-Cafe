@@ -22,11 +22,3 @@ Then start one or more clients (customers) in other terminals:
 ```sh
 java -cp target/classes Customer
 ```
-
-## Commands
-| Command | Description |
-|---|---|
-| `menu` | Show the menu |
-| `order 2 coffee and 1 tea` | Place an order |
-| `order status` | Check the status of your order |
-| `exit` | Leave the cafe |
