@@ -1,5 +1,6 @@
 import functions.BaristaFunction;
 import functions.CustomerFunction;
+import functions.InvalidOrderException;
 import java.io.IOException;
 import java.net.Socket;
 import java.util.Scanner;
@@ -27,16 +28,20 @@ class Customer {
 
         System.out.println("Hello, "+ name +". What would you like to order?: ");
         while (!leave) {  // while user does not input "exit"
-            String order = input.nextLine().toLowerCase();
+            String order = input.nextLine().trim().toLowerCase(); // trim() removes stray spaces, so "exit " still works
             if (!order.equals("exit")) {
                 if (order.equals("menu")) { // displays menu
                     System.out.println("Menu:\nTea\nCoffee");
                 } else if (order.equals("order status")) { // gets user's order status
                     barista.getOrderStatus(name);
-                } else if (order.substring(0, order.indexOf(" ")).equals("order")) { // if user orders a tea/coffee
-                    System.out.println("New order being made");
-                    String[] new_order = customer.processOrder(order);
-                    barista.waitOrder(new_order, name);
+                } else if (order.startsWith("order ")) { // if user orders a tea/coffee
+                    try {
+                        String[] new_order = customer.processOrder(order);
+                        System.out.println("New order being made");
+                        barista.waitOrder(new_order, name);
+                    } catch (InvalidOrderException e) {
+                        System.out.println(e.getMessage()); // tells the customer what was wrong
+                    }
                 } else {
                     System.out.println("I don't understand your request, can you repeat that?");
                 }
