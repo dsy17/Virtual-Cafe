@@ -7,11 +7,11 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 public class BaristaFunction {
     // setting up all the queues for areas of order processing
-    public ConcurrentLinkedQueue<String[]> waiting_coffee = new ConcurrentLinkedQueue();
-    public ConcurrentLinkedQueue<String[]> waiting_tea = new ConcurrentLinkedQueue();
-    public BlockingQueue<String[]> brewing_coffee = new LinkedBlockingQueue<>(2);
-    public BlockingQueue<String[]> brewing_tea = new LinkedBlockingQueue<>(2);
-    public ConcurrentLinkedQueue<String[]> tray = new ConcurrentLinkedQueue();
+    private final ConcurrentLinkedQueue<String[]> waiting_coffee = new ConcurrentLinkedQueue();
+    private final ConcurrentLinkedQueue<String[]> waiting_tea = new ConcurrentLinkedQueue();
+    private final BlockingQueue<String[]> brewing_coffee = new LinkedBlockingQueue<>(2);
+    private final BlockingQueue<String[]> brewing_tea = new LinkedBlockingQueue<>(2);
+    private final ConcurrentLinkedQueue<String[]> tray = new ConcurrentLinkedQueue();
     public static int customerCount = 0;  // counts new customers
 
     // takes user's order command, passes output to waitToBrew
